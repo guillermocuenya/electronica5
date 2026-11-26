@@ -1,67 +1,40 @@
-# Electrónica General 5.º — sitio de clases
+# ⚡ Electrónica General 5.º
 
-Teoría, simulaciones, ejercicios con pistas y soluciones, autoevaluaciones y guía docente para 16 temas.
-El docente habilita los temas desde un panel y el alumno los ve aparecer en unos segundos, sin recargar la página.
+> Course website for a 5th-year electronics class: theory, interactive simulations, exercises with hints, self-assessments and a teacher control panel — 16 topics.
 
-## Subirlo a Netlify (una sola vez)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Netlify Functions](https://img.shields.io/badge/Netlify%20Functions-00C7B7?style=flat-square&logo=netlify&logoColor=white) ![Netlify Blobs](https://img.shields.io/badge/Netlify%20Blobs-00C7B7?style=flat-square&logo=netlify&logoColor=white) ![KaTeX](https://img.shields.io/badge/KaTeX-008080?style=flat-square)
 
-> Tiene una función de servidor (`netlify/functions/estado.mjs`) que guarda qué temas están habilitados.
-> Por eso **no alcanza con arrastrar la carpeta** a Netlify Drop: hay que subirlo desde GitHub (recomendado) o con Netlify CLI.
+![Electrónica General 5.º](docs/screenshot.png)
 
-### Opción A — GitHub (recomendada)
-1. Creá un repositorio nuevo en GitHub (puede ser privado) y subí **todo el contenido** de esta carpeta (sin `node_modules`).
-2. En Netlify: **Add new site → Import an existing project → GitHub** y elegí el repo.
-   La configuración ya está en `netlify.toml`; no hace falta tocar nada. Tocá **Deploy**.
-3. Cuando termine: **Site configuration → Environment variables → Add a variable**
-   - Key: `DOCENTE_PASSWORD`
-   - Value: la clave que quieras usar
-4. **Deploys → Trigger deploy → Deploy site** (para que tome la variable).
+## Overview
+The teacher unlocks topics from a password-protected panel and students see them appear within seconds, without reloading. Topics go from linear circuits and Fourier/harmonics to PWM, measurement instruments, oscilloscopes, sensors (thermistors, LDR), diodes, LEDs, rectifiers and filters.
 
-### Opción B — Netlify CLI
+## Key features
+- **16 topics**, each with theory, simulations, exercises (hints always, solutions on demand) and a quiz.
+- **Teacher panel**: per-topic *visible / solutions / focus today* toggles and a free-text announcement banner.
+- **Teacher mode** on the student site: hidden topics flagged, a lesson guide per topic (class sequence, common mistakes, questions to ask) and a **presentation mode** for screen sharing.
+- Math rendered with **KaTeX** (vendored, works without CDN); light and dark themes.
+
+## Architecture
+- Static frontend (`index.html`, `docente.html`) + one serverless function (`netlify/functions/estado.mjs`) that stores course state in **Netlify Blobs**.
+- Teacher authentication via the `DOCENTE_PASSWORD` environment variable.
+- One self-contained file per topic in `js/temas/` — adding a topic is copying a file.
+
+## Run locally
 ```bash
-npm install -g netlify-cli
-cd electronica5
 npm install
-netlify login
-netlify deploy --prod            # la primera vez crea el sitio
-netlify env:set DOCENTE_PASSWORD "tu-clave"
-netlify deploy --prod            # de nuevo, para tomar la variable
+npm run dev        # local server with the function
+# or a static preview (shows everything): python3 -m http.server
 ```
 
-El guardado usa **Netlify Blobs**, que viene incluido y no requiere configuración.
+## Deploy
+Netlify from Git (config in `netlify.toml`), then set `DOCENTE_PASSWORD`.
 
-## Cómo se usa
+📘 Detailed guide (Spanish): [docs/GUIA.md](docs/GUIA.md)
 
-| Quién | Dónde | Qué ve |
-|---|---|---|
-| Alumno | `https://tu-sitio.netlify.app/` | Solo los temas habilitados. Soluciones solo si las habilitaste. |
-| Docente | `https://tu-sitio.netlify.app/docente.html` | Panel con interruptores por tema. |
+---
 
-En el **panel docente** tenés, por tema:
-- **Visible**: el alumno puede abrir el tema.
-- **Soluciones**: muestra las resoluciones de los ejercicios (las pistas se ven siempre).
-- **Foco hoy**: el alumno ve un aviso “Ahora estamos viendo…” con un botón para ir directo.
-- Un **aviso** de texto libre (tarea, recordatorio) que aparece arriba de todo.
+## Author
 
-Cuando entrás con la clave y abrís el sitio, quedás en **modo docente**: ves todos los temas (los ocultos marcados), la pestaña **Guía docente** de cada tema (secuencia de clase, errores frecuentes, preguntas para hacer y un repaso para vos) y una barra flotante para habilitar el tema que estás mirando.
-Si vas a compartir pantalla, tocá **Modo presentación**: se ocultan la guía y la barra.
-
-Al principio solo está habilitado el tema 1.
-
-## Probarlo en la compu antes de subir
-- Abrí `index.html` con un servidor local (por ejemplo `python3 -m http.server`) → **modo vista previa**: muestra todo, incluida la guía docente.
-- Para probar también el panel: `npm install` y `netlify dev`.
-
-## Estructura
-```
-index.html            sitio del alumno / docente
-docente.html          panel para habilitar temas
-css/style.css         estilos (modo claro y oscuro)
-js/core.js            helpers de simulación y dibujos de circuitos
-js/app.js             navegación, permisos, ejercicios, quiz
-js/temas/NN-*.js      un archivo por tema (teoría, simulaciones, ejercicios, quiz, guía)
-netlify/functions/    función que guarda el estado
-vendor/katex/         fórmulas matemáticas (incluido, funciona sin CDN)
-```
-
-Para cambiar un texto o un ejercicio, editá el archivo del tema en `js/temas/`. Para agregar un tema nuevo, copiá uno existente, cambiá `id` y `orden`, y sumá su `<script>` en `index.html` y `docente.html`.
+**Guillermo Cuenya** — Senior QA Automation Engineer / SDET · Telecommunications Engineer  
+[LinkedIn](https://www.linkedin.com/in/guillermoadriancuenya/) · [GitHub](https://github.com/gcuenya1)
