@@ -37,4 +37,4 @@ Netlify from Git (config in `netlify.toml`), then set `DOCENTE_PASSWORD`.
 ## Author
 
 **Guillermo Cuenya** — Senior QA Automation Engineer / SDET · Telecommunications Engineer  
-[LinkedIn](https://www.linkedin.com/in/guillermoadriancuenya/) · [GitHub](https://github.com/gcuenya1)
+[LinkedIn](https://www.linkedin.com/in/guillermoadriancuenya/) · [GitHub](https://github.com/guillermocuenya) · [Portfolio](https://guillermocuenya.github.io)
